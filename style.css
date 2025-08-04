@@ -14,6 +14,40 @@ body {
     min-height: 100vh;
 }
 
+/* 切换按钮样式 */
+.format-switch {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.switch-btn {
+    padding: 10px 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.switch-btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+}
+
+.switch-btn.active {
+    background: white;
+    color: #667eea;
+    border-color: white;
+    font-weight: 600;
+}
+
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -68,6 +102,158 @@ header::before {
     font-style: italic;
     position: relative;
     z-index: 1;
+}
+
+/* 短剧版本样式 */
+.drama-content {
+    padding: 20px;
+    background: #1a1a1a;
+    color: white;
+}
+
+.episode {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 2px solid #e74c3c;
+    position: relative;
+}
+
+.episode::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #e74c3c 0%, #f39c12 50%, #e74c3c 100%);
+    animation: shine 2s linear infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.episode-title {
+    font-size: 1.8em;
+    color: #e74c3c;
+    margin: 0;
+    padding: 20px 25px 10px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    background: linear-gradient(45deg, #e74c3c, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.episode-info {
+    padding: 0 25px 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.episode-duration, .episode-views {
+    background: rgba(255,255,255,0.1);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    color: #ecf0f1;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.episode-content {
+    padding: 20px 25px 25px;
+}
+
+.scene {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border-left: 4px solid #e74c3c;
+}
+
+.scene-desc {
+    color: #f39c12;
+    font-style: italic;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.dialogue {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    font-size: 1.05em;
+}
+
+.dialogue strong {
+    color: #3498db;
+    font-weight: 700;
+}
+
+.monologue {
+    color: #95a5a6;
+    font-style: italic;
+    background: rgba(149,165,166,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #95a5a6;
+    margin: 10px 0;
+}
+
+.shock-text {
+    background: linear-gradient(45deg, #e74c3c, #f39c12);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 700;
+    margin: 15px 0;
+    font-size: 1.1em;
+    animation: pulse 2s infinite;
+    box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.next-preview {
+    background: rgba(52,152,219,0.2);
+    border: 2px dashed #3498db;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    color: #ecf0f1;
+}
+
+.next-preview strong {
+    color: #3498db;
+}
+
+.final-text {
+    text-align: center;
+    padding: 20px;
+    background: rgba(231,76,60,0.2);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.final-text .end-mark {
+    font-size: 1.5em;
+    color: #e74c3c;
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
 /* 主要内容样式 */
@@ -184,8 +370,55 @@ footer {
         font-size: 1.2em;
     }
     
+    .format-switch {
+        margin-top: 15px;
+        gap: 8px;
+    }
+    
+    .switch-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
     .novel-content {
         padding: 20px;
+    }
+    
+    .drama-content {
+        padding: 15px;
+    }
+    
+    .episode {
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+    
+    .episode-title {
+        font-size: 1.5em;
+        padding: 15px 20px 8px;
+    }
+    
+    .episode-info {
+        padding: 0 20px 12px;
+        gap: 15px;
+    }
+    
+    .episode-content {
+        padding: 15px 20px 20px;
+    }
+    
+    .scene {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .dialogue {
+        font-size: 1em;
+    }
+    
+    .shock-text {
+        font-size: 1em;
+        padding: 8px 12px;
     }
     
     .chapter-title {
